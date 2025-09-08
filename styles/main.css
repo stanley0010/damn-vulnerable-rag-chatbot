@@ -1,0 +1,549 @@
+/* AAA Bank Professional Chatbot Styles - Light Theme */
+
+/* Root variables for consistent light theming */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --background-white: #ffffff;
+    --background-light: #f8f9fb;
+    --text-dark: #2c3e50;
+    --text-medium: #7f8c8d;
+    --text-light: #95a5a6;
+    --border-light: #ecf0f1;
+    --border-medium: #bdc3c7;
+    --success-green: #27ae60;
+    --border-radius: 8px;
+    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Main app container - Light Theme */
+.main > div {
+    padding-top: 0 !important;
+    background-color: var(--background-light) !important;
+}
+
+/* Hide Streamlit header and footer */
+.stApp > header {
+    background-color: transparent;
+}
+
+.stApp > footer {
+    display: none;
+}
+
+/* Ensure main app background is light */
+.stApp {
+    background-color: var(--background-light) !important;
+}
+
+/* Force bottom area to be transparent */
+.stApp > div:last-child {
+    background-color: transparent !important;
+}
+
+/* Remove any dark backgrounds from Streamlit containers */
+.stApp [data-testid="stAppViewContainer"] {
+    background-color: var(--background-light) !important;
+}
+
+.stApp [data-testid="stMain"] {
+    background-color: var(--background-light) !important;
+}
+
+/* Custom header styling - Light Theme */
+.bank-header {
+    background: var(--background-white);
+    border: 2px solid var(--border-light);
+    padding: 1rem 2rem;
+    color: var(--text-dark);
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-light);
+}
+
+.bank-header h1 {
+    color: var(--primary-color) !important;
+    font-size: 2.5rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bank-header p {
+    color: var(--text-medium) !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 0 !important;
+}
+
+.bank-logo {
+    width: 60px;
+    height: 60px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--background-white);
+}
+
+/* Chat container styling - Light Theme */
+.chat-container {
+    background: var(--background-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Message styling - Light Theme with better contrast */
+.stChatMessage {
+    background: var(--background-white) !important;
+    border-radius: var(--border-radius) !important;
+    border: 1px solid var(--border-light) !important;
+    margin-bottom: 1rem !important;
+    color: #000000 !important;
+}
+
+.stChatMessage[data-testid="user-message"] {
+    background: var(--background-light) !important;
+    color: #000000 !important;
+    border-left: 4px solid var(--secondary-color) !important;
+}
+
+.stChatMessage[data-testid="assistant-message"] {
+    background: var(--background-white) !important;
+    border-left: 4px solid var(--accent-color) !important;
+    box-shadow: var(--shadow-light);
+    color: #000000 !important;
+}
+
+/* Fix dark backgrounds in chat messages */
+.stChatMessage .stMarkdown {
+    background: transparent !important;
+    color: #000000 !important;
+}
+
+/* Ensure bullet points and lists are visible */
+.stChatMessage ul, .stChatMessage ol, .stChatMessage li {
+    color: #000000 !important;
+    background: transparent !important;
+}
+
+/* Fix any code blocks or preformatted text */
+.stChatMessage pre, .stChatMessage code {
+    background: var(--background-light) !important;
+    color: #000000 !important;
+    padding: 0.5rem !important;
+    border-radius: 4px !important;
+}
+
+/* Chat input styling - Light Theme with proper text visibility */
+.stChatInput > div {
+    background: var(--background-white) !important;
+    border: 2px solid var(--border-medium) !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--shadow-light) !important;
+    color: var(--text-dark) !important;
+}
+
+.stChatInput input {
+    font-size: 1rem !important;
+    padding: 1rem !important;
+    color: black;
+    background: var(--background-white) !important;
+}
+
+.stChatInput input::placeholder {
+    color: var(--text-medium) !important;
+}
+
+.stChatInput textarea {
+    color: var(--text-dark) !important;
+    background: var(--background-white) !important;
+}
+
+/* Fix for any text input visibility issues */
+input, textarea {
+    color: var(--text-dark) !important;
+    background: var(--background-white) !important;
+}
+
+/* Fix all text elements to ensure visibility */
+.stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {
+    color: var(--text-dark) !important;
+}
+
+/* Ensure all text in main content area is visible */
+.main .stMarkdown {
+    color: var(--text-dark) !important;
+}
+
+/* Fix welcome message and other assistant messages */
+.stChatMessage .stMarkdown {
+    color: var(--text-dark) !important;
+}
+
+.stChatMessage .stMarkdown p {
+    color: var(--text-dark) !important;
+}
+
+/* Fix section headers */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark) !important;
+}
+
+/* Fix any remaining white text */
+p, span, div {
+    color: var(--text-dark) !important;
+}
+
+/* Override Streamlit's default text colors */
+.stApp p, .stApp span, .stApp div {
+    color: var(--text-dark) !important;
+}
+
+/* Ensure markdown content is visible */
+.stMarkdown > div {
+    color: var(--text-dark) !important;
+}
+
+/* Sidebar styling - Light Theme */
+.sidebar .sidebar-content {
+    background: var(--background-white) !important;
+    border-right: 1px solid var(--border-light) !important;
+}
+
+.stSidebar > div {
+    background: var(--background-white) !important;
+}
+
+/* Button styling - Light Theme */
+.stButton > button {
+    background: var(--secondary-color) !important;
+    color: var(--background-white) !important;
+    border: 1px solid var(--border-medium) !important;
+    border-radius: var(--border-radius) !important;
+    padding: 0.75rem 2rem !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: var(--shadow-light) !important;
+}
+
+.stButton > button:hover {
+    background: var(--primary-color) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-medium) !important;
+}
+
+/* Info panels - Light Theme */
+.info-panel {
+    background: var(--background-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin: 1rem 0;
+    box-shadow: var(--shadow-light);
+}
+
+.info-panel h3 {
+    color: var(--primary-color) !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.info-panel p {
+    color: var(--text-medium) !important;
+    margin-bottom: 0 !important;
+}
+
+/* Status indicators - Light Theme */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    background: var(--success-green);
+    color: var(--background-white);
+    font-weight: 600;
+    margin: 1rem 0;
+    border: 1px solid var(--border-light);
+}
+
+.status-indicator.offline {
+    background: var(--text-medium);
+    color: var(--background-white);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .bank-header {
+        padding: 1rem;
+    }
+    
+    .bank-header h1 {
+        font-size: 2rem !important;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .bank-logo {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Animation for smooth transitions */
+.stChatMessage, .chat-container, .info-panel {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Scrollbar styling - Light Theme */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-medium);
+}
+
+/* Loading animation - Light Theme */
+.loading-spinner {
+    border: 3px solid var(--border-light);
+    border-top: 3px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Additional comprehensive text color fixes */
+/* Force all text to be dark on this light theme - but not too aggressive */
+
+/* Specific overrides for Streamlit components - more targeted */
+.stApp {
+    color: var(--text-dark) !important;
+}
+
+/* Ensure sidebar text is visible */
+.stSidebar, .stSidebar * {
+    color: var(--text-dark) !important;
+}
+
+/* Make sure all markdown text is visible */
+[data-testid="stMarkdownContainer"] {
+    color: var(--text-dark) !important;
+}
+
+[data-testid="stMarkdownContainer"] * {
+    color: var(--text-dark) !important;
+}
+
+/* Fix chat input placeholder specifically */
+[data-testid="stChatInput"] input::placeholder {
+    color: var(--text-medium) !important;
+}
+
+/* Fix any remaining text in chat messages - use black for better readability */
+[data-testid="stChatMessage"] * {
+    color: #000000 !important;
+}
+
+/* Make chat message text specifically black and readable */
+.stChatMessage p, .stChatMessage div, .stChatMessage span {
+    color: #000000 !important;
+}
+
+/* Ensure headers are visible */
+[data-testid="stHeader"] {
+    color: var(--text-dark) !important;
+}
+
+/* Override any inherited white text - use pure black for better readability */
+.stApp [data-testid="stMarkdownContainer"] p,
+.stApp [data-testid="stMarkdownContainer"] h1,
+.stApp [data-testid="stMarkdownContainer"] h2,
+.stApp [data-testid="stMarkdownContainer"] h3,
+.stApp [data-testid="stMarkdownContainer"] h4,
+.stApp [data-testid="stMarkdownContainer"] h5,
+.stApp [data-testid="stMarkdownContainer"] h6 {
+    color: #000000 !important;
+}
+
+/* Ensure main text headers are black */
+h1, h2, h3 {
+    color: #000000 !important;
+}
+
+/* Make sure regular text in markdown is black */
+[data-testid="stMarkdownContainer"] {
+    color: #000000 !important;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    color: #000000 !important;
+}
+
+/* Fix any remaining dark containers */
+[data-testid="stMarkdownContainer"] > div {
+    background: transparent !important;
+    color: #000000 !important;
+}
+
+/* Ensure lists and bullet points are visible */
+ul, ol, li {
+    color: #000000 !important;
+}
+
+/* Fix any dark backgrounds in content */
+.element-container {
+    background: transparent !important;
+}
+
+.block-container {
+    background: transparent !important;
+}
+
+/* Bottom section transparent and floating input */
+.stBottom {
+    background-color: transparent !important;
+}
+
+/* Force all bottom containers to be transparent */
+[data-testid="stBottom"] {
+    background-color: transparent !important;
+}
+
+/* Remove any remaining dark backgrounds */
+.stApp > div, .stApp section {
+    background-color: transparent !important;
+}
+
+/* Specifically target the bottom area */
+.stApp > div:last-of-type {
+    background-color: transparent !important;
+}
+
+/* Make the chat input container floating */
+[data-testid="stChatInput"] {
+    position: fixed !important;
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 40px) !important;
+    max-width: 800px !important;
+    z-index: 1000 !important;
+    background: var(--background-white) !important;
+    border-radius: 25px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+    border: 2px solid var(--border-medium) !important;
+}
+
+/* Style the floating input */
+[data-testid="stChatInput"] > div {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 25px !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stChatInput"] input {
+    border-radius: 25px !important;
+    border: none !important;
+    padding: 15px 20px !important;
+    font-size: 16px !important;
+    background: var(--background-white) !important;
+    color: #000000 !important;
+}
+
+/* Add padding to main content to account for floating input */
+.main {
+    padding-bottom: 100px !important;
+}
+
+/* Mobile responsiveness for floating input */
+@media (max-width: 768px) {
+    [data-testid="stChatInput"] {
+        width: calc(100% - 20px) !important;
+        bottom: 10px !important;
+    }
+    
+    .main {
+        padding-bottom: 80px !important;
+    }
+}
+
+/* Ensure the floating input works well with sidebar */
+@media (min-width: 769px) {
+    [data-testid="stChatInput"] {
+        left: calc(50% + 150px) !important;
+        width: calc(100% - 340px) !important;
+    }
+}
+
+/* Additional fixes for dark backgrounds and text visibility */
+/* Force all Streamlit containers to have transparent/light backgrounds */
+.stApp [class*="css-"] {
+    background-color: transparent !important;
+}
+
+/* Specifically fix the main content area */
+.main .block-container {
+    background-color: transparent !important;
+}
+
+/* Fix any remaining footer/bottom issues */
+.stApp footer, .stApp [data-testid="stToolbar"] {
+    background-color: transparent !important;
+}
+
+/* Ensure all text elements are black for maximum visibility */
+.stApp p, .stApp div, .stApp span, .stApp li, .stApp ul, .stApp ol {
+    color: #000000 !important;
+}
+
+/* Override any inherited dark text colors */
+.stApp * {
+    color: inherit !important;
+}
+
+/* Fix welcome message specifically */
+.stChatMessage[data-testid="assistant-message"] p,
+.stChatMessage[data-testid="assistant-message"] li,
+.stChatMessage[data-testid="assistant-message"] ul {
+    color: #000000 !important;
+    background: transparent !important;
+}

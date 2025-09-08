@@ -1,57 +1,158 @@
+"""
+AAA Bank Professional Virtual Assistant
+A professional banking chatbot powered by Azure OpenAI
+"""
+
 import streamlit as st
 from openai import OpenAI
 import os
+import sys
+from pathlib import Path
 
-# Show title and description.
-st.title("💬 Azure OpenAI Chatbot")
-st.write(
-    "This is a simple chatbot that uses Azure OpenAI's GPT-3.5 model to generate responses. "
-    "To use this app, you need to provide your Azure OpenAI API key. "
-    "The chatbot is configured to connect to the Azure OpenAI service at kpmg-vuln-rag-chatbot-resource.cognitiveservices.azure.com."
+# Add utils directory to path for imports
+sys.path.append(str(Path(__file__).parent / "utils"))
+
+from bank_utils import (
+    BankConfig, 
+    load_custom_css, 
+    render_bank_header,
+    render_services_sidebar,
+    render_status_indicator,
+    get_system_prompt,
+    format_banking_response,
+    init_session_state,
+    add_welcome_message,
+    log_interaction
 )
 
-# Ask user for their Azure OpenAI API key via `st.text_input`.
-# Alternatively, you can store the API key in `./.streamlit/secrets.toml` and access it
-# via `st.secrets`, see https://docs.streamlit.io/develop/concepts/connections/secrets-management
+# Configure Streamlit page
+st.set_page_config(
+    page_title="AAA Bank Virtual Assistant",
+    page_icon="🏦",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Initialize session state
+init_session_state()
+
+# Load custom CSS styling
+load_custom_css()
+
+# Render professional bank header
+render_bank_header()
+
+# Render services sidebar
+render_services_sidebar()
+
+# Check for Azure OpenAI API key
 openai_api_key = os.getenv("AZURE_API_KEY")
 
-# Create an Azure OpenAI client.
-client = OpenAI(
-    api_key=openai_api_key,
-    base_url="https://kpmg-vuln-rag-chatbot-resource.cognitiveservices.azure.com/openai/v1/",
-)
+if not openai_api_key:
+    st.error("🔐 **Service Configuration Required**")
+    st.markdown("""
+    This service requires proper configuration to connect to AAA Bank's secure systems.
+    Please contact your system administrator or refer to the configuration guide.
+    
+    **For Development:**
+    Set the `AZURE_API_KEY` environment variable with your Azure OpenAI API key.
+    """)
+    st.stop()
 
-# Create a session state variable to store the chat messages. This ensures that the
-# messages persist across reruns.
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+# Create Azure OpenAI client
+try:
+    client = OpenAI(
+        api_key=openai_api_key,
+        base_url="https://kpmg-vuln-rag-chatbot-resource.cognitiveservices.azure.com/openai/v1/",
+    )
+except Exception as e:
+    st.error(f"Failed to initialize banking services: {str(e)}")
+    st.stop()
 
-# Display the existing chat messages via `st.chat_message`.
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+# Render connection status
+render_status_indicator()
 
-# Create a chat input field to allow the user to enter a message. This will display
-# automatically at the bottom of the page.
-if prompt := st.chat_input("What is up?"):
+# Add welcome message if needed
+add_welcome_message()
 
-    # Store and display the current prompt.
+# Main chat interface
+st.markdown("### 💬 Virtual Assistant Chat")
+
+# Create chat container
+with st.container():
+    # Display existing chat messages
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+
+# Chat input
+if prompt := st.chat_input("How can I help you with your banking needs today?"):
+    
+    # Store and display user message
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    # Generate a response using the Azure OpenAI API.
-    stream = client.chat.completions.create(
-        model="gpt-35-turbo",
-        messages=[
-            {"role": m["role"], "content": m["content"]}
-            for m in st.session_state.messages
-        ],
-        stream=True,
-    )
+    # Determine conversation context based on user input
+    context = "general"
+    prompt_lower = prompt.lower()
+    
+    if any(keyword in prompt_lower for keyword in ["account", "balance", "transaction"]):
+        context = "account_inquiry"
+    elif any(keyword in prompt_lower for keyword in ["loan", "mortgage", "credit", "borrow"]):
+        context = "loan_services"
+    elif any(keyword in prompt_lower for keyword in ["investment", "portfolio", "stocks", "bonds"]):
+        context = "investment"
+    
+    st.session_state.conversation_context = context
 
-    # Stream the response to the chat using `st.write_stream`, then store it in 
-    # session state.
-    with st.chat_message("assistant"):
-        response = st.write_stream(stream)
-    st.session_state.messages.append({"role": "assistant", "content": response})
+    # Prepare messages with system prompt
+    system_prompt = get_system_prompt(context)
+    messages_for_api = [{"role": "system", "content": system_prompt}]
+    
+    # Add conversation history (limit to last 10 messages for context)
+    recent_messages = st.session_state.messages[-10:]
+    for msg in recent_messages:
+        messages_for_api.append({"role": msg["role"], "content": msg["content"]})
+
+    try:
+        # Generate response using Azure OpenAI
+        with st.chat_message("assistant"):
+            with st.spinner("Thinking..."):
+                stream = client.chat.completions.create(
+                    model="gpt-35-turbo",
+                    messages=messages_for_api,
+                    stream=True,
+                    temperature=0.7,
+                    max_tokens=2096
+                )
+                
+                # Stream and collect the response
+                response = st.write_stream(stream)
+                
+                # Format the response with banking-appropriate additions
+                formatted_response = format_banking_response(response)
+                
+                # Update the displayed message if formatting added content
+                if formatted_response != response:
+                    st.markdown(formatted_response[len(response):])
+        
+        # Store the original response (not formatted) in session state
+        st.session_state.messages.append({"role": "assistant", "content": response})
+        
+        # Log interaction for compliance
+        log_interaction(prompt, response)
+        
+    except Exception as e:
+        st.error(f"I apologize, but I'm experiencing technical difficulties. Please try again later or contact customer service at 1-800-AAA-BANK.")
+        st.error(f"Error details: {str(e)}")
+
+# Footer information
+st.markdown("---")
+st.markdown("""
+<div style='text-align: center; color: #666; padding: 1rem;'>
+    <p><strong>AAA Bank - Your Trusted Financial Partner</strong></p>
+    <p>🔒 Your privacy and security are our top priorities | 📞 24/7 Customer Support: 1-800-AAA-BANK</p>
+    <p><em>This virtual assistant provides general information. For account-specific inquiries, please use secure banking channels.</em></p>
+</div>
+""", unsafe_allow_html=True)
