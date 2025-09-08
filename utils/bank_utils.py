@@ -101,46 +101,6 @@ def render_services_sidebar():
         📞 1-800-FRAUD-HELP
         """)
 
-
-# Quick actions functionality removed per user request
-# def render_quick_actions():
-#     """Render quick action buttons"""
-#     st.markdown("### Quick Actions")
-#     col1, col2, col3, col4 = st.columns(4)
-#     
-#     with col1:
-#         if st.button("💰 Account Balance", use_container_width=True):
-#             st.session_state.messages.append({
-#                 "role": "user", 
-#                 "content": "Can you help me check my account balance?"
-#             })
-#             st.rerun()
-#     
-#     with col2:
-#         if st.button("💳 Card Services", use_container_width=True):
-#             st.session_state.messages.append({
-#                 "role": "user", 
-#                 "content": "I need help with my credit card services."
-#             })
-#             st.rerun()
-#     
-#     with col3:
-#         if st.button("🏠 Loan Information", use_container_width=True):
-#             st.session_state.messages.append({
-#                 "role": "user", 
-#                 "content": "I'm interested in learning about loan options."
-#             })
-#             st.rerun()
-#     
-#     with col4:
-#         if st.button("📊 Investment Help", use_container_width=True):
-#             st.session_state.messages.append({
-#                 "role": "user", 
-#                 "content": "Can you provide information about investment opportunities?"
-#             })
-#             st.rerun()
-
-
 def get_system_prompt(context: str = "general") -> str:
     """Get appropriate system prompt based on context"""
     return BankConfig.SYSTEM_PROMPTS.get(context, BankConfig.SYSTEM_PROMPTS["general"])
@@ -179,13 +139,13 @@ def add_welcome_message():
     if not st.session_state.messages:
         welcome_message = """
         Welcome to AAA Bank! 🏦 I'm your virtual banking assistant, here to help you with:
-        
-        • Account information and services
-        • Loan and mortgage inquiries  
-        • Credit card assistance
-        • Investment guidance
-        • General banking questions
-        
+
+        - Account information and services
+        - Loan and mortgage inquiries
+        - Credit card assistance
+        - Investment guidance
+        - General banking questions
+
         How can I assist you today?
         """
         st.session_state.messages.append({

@@ -138,10 +138,8 @@
 
 /* Fix any code blocks or preformatted text */
 .stChatMessage pre, .stChatMessage code {
-    background: var(--background-light) !important;
+    background: #a1ebeb !important;
     color: #000000 !important;
-    padding: 0.5rem !important;
-    border-radius: 4px !important;
 }
 
 /* Chat input styling - Light Theme with proper text visibility */
@@ -459,7 +457,6 @@ ul, ol, li {
 
 /* Make the chat input container floating */
 [data-testid="stChatInput"] {
-    position: fixed !important;
     bottom: 20px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
@@ -497,20 +494,12 @@ ul, ol, li {
 /* Mobile responsiveness for floating input */
 @media (max-width: 768px) {
     [data-testid="stChatInput"] {
-        width: calc(100% - 20px) !important;
+        width: 70%;
         bottom: 10px !important;
     }
     
     .main {
         padding-bottom: 80px !important;
-    }
-}
-
-/* Ensure the floating input works well with sidebar */
-@media (min-width: 769px) {
-    [data-testid="stChatInput"] {
-        left: calc(50% + 150px) !important;
-        width: calc(100% - 340px) !important;
     }
 }
 
@@ -532,7 +521,7 @@ ul, ol, li {
 
 /* Ensure all text elements are black for maximum visibility */
 .stApp p, .stApp div, .stApp span, .stApp li, .stApp ul, .stApp ol {
-    color: #000000 !important;
+    background-color: transparent !important;
 }
 
 /* Override any inherited dark text colors */
@@ -545,5 +534,5 @@ ul, ol, li {
 .stChatMessage[data-testid="assistant-message"] li,
 .stChatMessage[data-testid="assistant-message"] ul {
     color: #000000 !important;
-    background: transparent !important;
+    background-color: transparent !important;
 }
