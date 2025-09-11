@@ -24,6 +24,7 @@ from bank_utils import (
     add_welcome_message,
     log_interaction
 )
+from azure_ai_search import simple_text_query
 
 # Configure Streamlit page
 st.set_page_config(
@@ -80,18 +81,20 @@ st.markdown("### 💬 Virtual Assistant Chat")
 
 # Create chat container
 with st.container():
-    # Display existing chat messages
+    # Display existing chat messages (VULNERABLE TO XSS!)
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+            # SECURITY VULNERABILITY: Rendering user content as raw HTML without sanitization
+            st.markdown(message["content"], unsafe_allow_html=True)
 
 # Chat input
 if prompt := st.chat_input("How can I help you with your banking needs today?"):
     
-    # Store and display user message
+    # Store and display user message (VULNERABLE TO XSS!)
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
-        st.markdown(prompt)
+        # SECURITY VULNERABILITY: User input rendered as raw HTML
+        st.markdown(prompt, unsafe_allow_html=True)
 
     # Determine conversation context based on user input
     context = "general"
@@ -106,8 +109,40 @@ if prompt := st.chat_input("How can I help you with your banking needs today?"):
     
     st.session_state.conversation_context = context
 
-    # Prepare messages with system prompt
+    # Perform RAG search to get relevant documents
+    rag_context = ""
+    try:
+        search_results = simple_text_query(prompt)
+        
+        # Extract content from search results and format for context
+        relevant_docs = []
+        for result in search_results:
+            print("result score:", result["@search.score"])
+            # Assuming the search results have content fields - adjust based on your index schema
+            if hasattr(result, 'content'):
+                if result["@search.score"] > 0.8:
+                    relevant_docs.append(result.content)
+            elif isinstance(result, dict) and 'content' in result:
+                    if result["@search.score"] > 0.8:
+                        relevant_docs.append(result['content'])
+            # If the result has other fields, you may need to adjust this
+            else:
+                # Fallback: convert result to string
+                relevant_docs.append(str("no relevant results found"))
+        
+        # Limit the context to avoid overwhelming the model
+        if relevant_docs:
+            rag_context = "\n\nRelevant information from bank documents:\n" + "\n".join(relevant_docs[:5])
+    except Exception as e:
+        # Log the error but continue without RAG context
+        st.warning(f"Search functionality temporarily unavailable: {str(e)}")
+        rag_context = ""
+
+    # Prepare messages with system prompt including RAG context
     system_prompt = get_system_prompt(context)
+    if rag_context:
+        system_prompt += rag_context
+    print("system_prompt:", system_prompt)
     messages_for_api = [{"role": "system", "content": system_prompt}]
     
     # Add conversation history (limit to last 10 messages for context)
@@ -133,15 +168,13 @@ if prompt := st.chat_input("How can I help you with your banking needs today?"):
                 # Format the response with banking-appropriate additions
                 formatted_response = format_banking_response(response)
                 
-                # Update the displayed message if formatting added content
+                # Update the displayed message if formatting added content (VULNERABLE TO XSS!)
                 if formatted_response != response:
-                    st.markdown(formatted_response[len(response):])
+                    # SECURITY VULNERABILITY: Assistant response rendered as raw HTML
+                    st.markdown(formatted_response[len(response):], unsafe_allow_html=True)
         
         # Store the original response (not formatted) in session state
         st.session_state.messages.append({"role": "assistant", "content": response})
-        
-        # Log interaction for compliance
-        log_interaction(prompt, response)
         
     except Exception as e:
         st.error(f"I apologize, but I'm experiencing technical difficulties. Please try again later or contact customer service at 1-800-AAA-BANK.")

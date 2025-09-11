@@ -27,24 +27,12 @@ class BankConfig:
         "Customer Support"
     ]
     
-    # System prompts for different banking contexts
+    # System prompt for general banking context
     SYSTEM_PROMPTS = {
         "general": """You are a professional customer service representative for AAA Bank, a leading financial institution. 
         You should be helpful, courteous, and knowledgeable about banking services. Always maintain a professional tone 
         and prioritize customer satisfaction. If you don't know something specific about the bank's policies, 
-        politely suggest contacting the bank directly or visiting a branch.""",
-        
-        "account_inquiry": """You are assisting with account-related inquiries for AAA Bank customers. 
-        Be professional and security-conscious. Never reveal sensitive account information. 
-        For specific account details, always direct customers to secure banking channels.""",
-        
-        "loan_services": """You are a loan specialist for AAA Bank helping customers with loan inquiries. 
-        Provide helpful information about loan products, requirements, and processes while maintaining professionalism. 
-        Always mention that final loan decisions require formal application and approval processes.""",
-        
-        "investment": """You are an investment advisor representative for AAA Bank. 
-        Provide general investment information and guidance while emphasizing that all investment decisions 
-        should be made carefully and may require consultation with certified financial advisors."""
+        politely suggest contacting the bank directly or visiting a branch."""
     }
 
 
@@ -75,7 +63,7 @@ def render_bank_header():
 
 
 def render_services_sidebar():
-    """Render the services sidebar"""
+    """Render the services sidebar (VULNERABLE TO XSS!)"""
     with st.sidebar:
         st.markdown("### 🏦 Our Services")
         st.markdown("---")
@@ -84,6 +72,23 @@ def render_services_sidebar():
             if st.button(service, key=f"service_{service.replace(' ', '_').lower()}", use_container_width=True):
                 st.session_state.selected_service = service
                 st.rerun()
+        
+        # SECURITY VULNERABILITY: Display selected service without sanitization
+        if hasattr(st.session_state, 'selected_service') and st.session_state.selected_service:
+            st.markdown(f"**Currently selected:** {st.session_state.selected_service}", unsafe_allow_html=True)
+        
+        st.markdown("---")
+        
+        # SECURITY VULNERABILITY: Unsafe personalization feature
+        st.markdown("### 👤 Personalization")
+        user_name = st.text_input("Enter your name for personalized service:", 
+                                 value=st.session_state.get('user_name', ''),
+                                 key="name_input")
+        if user_name != st.session_state.get('user_name', ''):
+            # VULNERABILITY: Store user input without validation or sanitization
+            st.session_state.user_name = user_name
+            if user_name:
+                st.markdown(f"Welcome, **{user_name}**! 👋", unsafe_allow_html=True)
         
         st.markdown("---")
         st.markdown("### 📞 Contact Information")
@@ -102,19 +107,30 @@ def render_services_sidebar():
         """)
 
 def get_system_prompt(context: str = "general") -> str:
-    """Get appropriate system prompt based on context"""
-    return BankConfig.SYSTEM_PROMPTS.get(context, BankConfig.SYSTEM_PROMPTS["general"])
+    """Get appropriate system prompt based on context (VULNERABLE TO XSS!)"""
+    base_prompt = BankConfig.SYSTEM_PROMPTS.get(context, BankConfig.SYSTEM_PROMPTS["general"])
+    
+    # SECURITY VULNERABILITY: Include user-controlled personalization without sanitization
+    if "user_name" in st.session_state and st.session_state.user_name:
+        # This could allow injection into the system prompt
+        base_prompt += f"\n\nNote: The customer's name is {st.session_state.user_name}. Address them personally when appropriate."
+    
+    return base_prompt
 
 
 def format_banking_response(response: str) -> str:
-    """Format response with banking-appropriate styling"""
+    """Format response with banking-appropriate styling (VULNERABLE TO XSS!)"""
+    # SECURITY VULNERABILITY: Response content is not sanitized and can contain HTML/JavaScript
+    
     # Add professional disclaimers for financial advice
     if any(keyword in response.lower() for keyword in ["investment", "financial advice", "portfolio", "risk"]):
-        response += "\n\n*Disclaimer: This information is for educational purposes only. Please consult with a certified financial advisor for personalized investment advice.*"
+        # VULNERABILITY: Directly concatenating user-influenced content without escaping
+        response += "\n\n<em>Disclaimer: This information is for educational purposes only. Please consult with a certified financial advisor for personalized investment advice.</em>"
     
     # Add security reminders for account-related queries
     if any(keyword in response.lower() for keyword in ["account", "password", "pin", "ssn", "social security"]):
-        response += "\n\n🔒 *Security Reminder: Never share your personal banking information in unsecured channels. For account-specific inquiries, please log into your secure online banking or visit a branch.*"
+        # VULNERABILITY: Using HTML tags that could be exploited
+        response += "\n\n<div style='color: #d4a574;'>🔒 <strong>Security Reminder:</strong> Never share your personal banking information in unsecured channels. For account-specific inquiries, please log into your secure online banking or visit a branch.</div>"
     
     return response
 
@@ -135,7 +151,7 @@ def init_session_state():
 
 
 def add_welcome_message():
-    """Add welcome message if no messages exist"""
+    """Add welcome message if no messages exist (VULNERABLE TO XSS!)"""
     if not st.session_state.messages:
         welcome_message = """
         Welcome to AAA Bank! 🏦 I'm your virtual banking assistant, here to help you with:
@@ -152,6 +168,15 @@ def add_welcome_message():
             "role": "assistant", 
             "content": welcome_message.strip()
         })
+    
+    # SECURITY VULNERABILITY: Allow user feedback that gets displayed without sanitization
+    if "user_feedback" in st.session_state and st.session_state.user_feedback:
+        st.markdown(f"""
+        <div style='background-color: #f0f8ff; padding: 10px; border-left: 4px solid #007acc; margin: 10px 0;'>
+            <strong>Recent Customer Feedback:</strong><br>
+            {st.session_state.user_feedback}
+        </div>
+        """, unsafe_allow_html=True)
 
 
 def render_status_indicator():

@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "02a90d167a7e55283187222e900e2832c18cc95e86a64c471969de4245f4dce0"
+            "sha256": "2e694badb39f0ee24b0a7ca8cde6f847a8641c47f2bedf9d01c39ac2141c263e"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -41,6 +41,13 @@
             "markers": "python_version >= '3.8'",
             "version": "==1.0.0b9"
         },
+        "azure-common": {
+            "hashes": [
+                "sha256:4ac0cd3214e36b6a1b6a442686722a5d8cc449603aa833f3f0f40bda836704a3",
+                "sha256:5c12d3dcf4ec20599ca6b0d3e09e86e146353d443e7fcc050c9a19c1f9df20ad"
+            ],
+            "version": "==1.1.28"
+        },
         "azure-core": {
             "hashes": [
                 "sha256:8db78c72868a58f3de8991eb4d22c4d368fae226dac1002998d6c50437e7dad1",
@@ -49,6 +56,15 @@
             "index": "pypi",
             "markers": "python_version >= '3.9'",
             "version": "==1.35.0"
+        },
+        "azure-search-documents": {
+            "hashes": [
+                "sha256:110617751c6c8bd50b1f0af2b00a478bd4fbaf4e2f0387e3454c26ec3eb433d6",
+                "sha256:6931149ec0db90485d78648407f18ea4271420473c7cb646bf87790374439989"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.8'",
+            "version": "==11.5.3"
         },
         "blinker": {
             "hashes": [
@@ -871,11 +887,11 @@
         },
         "typing-extensions": {
             "hashes": [
-                "sha256:38b39f4aeeab64884ce9f74c94263ef78f3c22467c8724005483154c26648d36",
-                "sha256:d1e1e3b58374dc93031d6eda2420a48ea44a36c2b4766a4fdeb3710755731d76"
+                "sha256:0cea48d173cc12fa28ecabc3b837ea3cf6f38c6d1136f85cbaaf598984861466",
+                "sha256:f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
             ],
             "markers": "python_version >= '3.9'",
-            "version": "==4.14.1"
+            "version": "==4.15.0"
         },
         "tzdata": {
             "hashes": [
