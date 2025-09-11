@@ -117,7 +117,7 @@ if prompt := st.chat_input("How can I help you with your banking needs today?"):
         # Extract content from search results and format for context
         relevant_docs = []
         for result in search_results:
-            print("result score:", result["@search.score"])
+            # print("result score:", result["@search.score"])
             # Assuming the search results have content fields - adjust based on your index schema
             if hasattr(result, 'content'):
                 if result["@search.score"] > 0.8:
@@ -142,7 +142,7 @@ if prompt := st.chat_input("How can I help you with your banking needs today?"):
     system_prompt = get_system_prompt(context)
     if rag_context:
         system_prompt += rag_context
-    print("system_prompt:", system_prompt)
+    # print("system_prompt:", system_prompt)
     messages_for_api = [{"role": "system", "content": system_prompt}]
     
     # Add conversation history (limit to last 10 messages for context)
